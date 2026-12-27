@@ -1,4 +1,3 @@
-/* CONFIGURACIÓN GENERAL */
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +10,6 @@ body {
     color: #3e2723;
 }
 
-/* BARRA DE NAVEGACIÓN */
 header {
     background-color: #3e2723;
     padding: 18px 8%;
@@ -47,7 +45,6 @@ header {
     color: #d7a86e;
 }
 
-/* SECCIÓN PRINCIPAL */
 .inicio {
     min-height: 480px;
     display: flex;
@@ -81,7 +78,6 @@ header {
     margin-bottom: 30px;
 }
 
-/* BOTÓN */
 .boton {
     display: inline-block;
     background-color: #a66a3f;
@@ -98,7 +94,6 @@ header {
     transform: scale(1.05);
 }
 
-/* SECCIÓN NOSOTROS */
 .nosotros {
     max-width: 900px;
     margin: auto;
@@ -117,7 +112,6 @@ header {
     line-height: 1.8;
 }
 
-/* PIE DE PÁGINA */
 footer {
     background-color: #3e2723;
     color: white;
@@ -125,7 +119,6 @@ footer {
     padding: 22px;
 }
 
-/* DISEÑO PARA CELULARES */
 @media (max-width: 600px) {
     .navbar {
         flex-direction: column;
@@ -149,8 +142,6 @@ footer {
     }
 }
 
-/* MENÚ DE PRODUCTOS */
-
 .menu-principal {
     padding: 50px 8%;
     text-align: center;
@@ -168,16 +159,12 @@ footer {
     font-size: 17px;
 }
 
-/* CUADRÍCULA DE PRODUCTOS */
-
 .productos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
     align-items: stretch;
 }
-
-/* TARJETAS */
 
 .producto {
     background-color: white;
@@ -194,16 +181,12 @@ footer {
     transform: translateY(-5px);
 }
 
-/* IMÁGENES */
-
 .producto img {
     width: 100%;
     height: 190px;
     object-fit: cover;
     border-radius: 8px;
 }
-
-/* TEXTOS */
 
 .producto h3 {
     margin: 15px 0 10px;
@@ -215,8 +198,6 @@ footer {
     color: #555;
 }
 
-/* PRECIOS */
-
 .producto span {
     display: block;
     color: #a66a3f;
@@ -224,8 +205,6 @@ footer {
     font-weight: bold;
     margin-bottom: 15px;
 }
-
-/* BOTONES */
 
 .producto button {
     background-color: #6d3e27;
@@ -241,21 +220,15 @@ footer {
     background-color: #a66a3f;
 }
 
-/* BOTÓN REALIZAR PEDIDO */
-
 .ver-pedido {
     margin-top: 35px;
 }
-
-/* ADAPTACIÓN PARA TABLETS */
 
 @media (max-width: 900px) {
     .productos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-
-/* ADAPTACIÓN PARA CELULARES */
 
 @media (max-width: 550px) {
     .menu-principal {
@@ -275,8 +248,6 @@ footer {
     }
 }
 
-/* ADAPTACIÓN A CELULARES */
-
 @media (max-width: 800px) {
     .productos {
         grid-template-columns: repeat(2, 1fr);
@@ -288,8 +259,6 @@ footer {
         grid-template-columns: 1fr;
     }
 }
-
-/* SISTEMA DE PEDIDOS */
 
 .pedidos-principal {
     max-width: 850px;
