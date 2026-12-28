@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Aroma | Acceso y Panel</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="menu.html">Menú</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="login.html">Acceso</a>
+    </nav>
+  </header>
+  <main style="max-width: 860px; margin: 2rem auto; padding: 1rem;">
+    <h1>Acceso Café Aroma</h1>
+    <p id="estadoSesion">Sesión: no autenticado</p>
+    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <form id="formLogin">
+        <h2>Iniciar sesión</h2>
+        <label>Correo <input type="email" name="correo" required /></label><br /><br />
+        <label>Contraseña <input type="password" name="password" required /></label><br /><br />
+        <button type="submit">Entrar</button>
+        <button type="button" id="btnLogout">Cerrar sesión</button>
+      </form>
+      <form id="formRegistro">
+        <h2>Registrarse (rol usuario)</h2>
+        <label>Nombre <input type="text" name="nombre" required /></label><br /><br />
+        <label>Correo <input type="email" name="correo" required /></label><br /><br />
+        <label>Contraseña <input type="password" name="password" required /></label><br /><br />
+        <button type="submit">Crear cuenta</button>
+      </form>
+    </section>
+    <hr style="margin: 2rem 0;" />
+    <section>
+      <h2>Prueba CRUD y control de roles (/api/productos)</h2>
+      <button type="button" id="btnListar">GET Productos</button>
+      <form id="formCrear" style="margin-top: 1rem;">
+        <input type="text" name="nombre" placeholder="Nombre producto" required />
+        <input type="number" step="0.01" name="precio" placeholder="Precio" required />
+        <button type="submit">POST Crear</button>
+      </form>
+      <div style="margin-top: 1rem;">
+        <input type="number" id="prodId" placeholder="ID producto" />
+        <button type="button" id="btnEditar">PUT Editar</button>
+        <button type="button" id="btnEliminar">DELETE Borrar</button>
+      </div>
+      <pre id="salidaApi" style="background:#111;color:#0f0;padding:1rem;margin-top:1rem;overflow:auto;"></pre>
+    </section>
+  </main>
+  <script src="auth-ui.js"></script>
+</body>
+</html>
