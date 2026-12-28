@@ -5,52 +5,176 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Café Aroma | Acceso y Panel</title>
   <link rel="stylesheet" href="estilos.css" />
+  <style>
+    /* Ajustes visuales propios de login.html con la paleta de Café Aroma */
+    .navbar-aroma {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #3e2518;
+      padding: 1rem 2.5rem;
+    }
+    .navbar-aroma .brand {
+      color: #f4e7d3;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .navbar-aroma nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .navbar-aroma nav a {
+      color: #f4e7d3;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .navbar-aroma nav a:hover,
+    .navbar-aroma nav a.activo {
+      color: #d4943a;
+    }
+
+    body {
+      background-color: #f9f4ec;
+      color: #3e2518;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .contenedor-auth {
+      max-width: 960px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .encabezado-auth {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .encabezado-auth h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+    }
+    .badge-sesion {
+      display: inline-block;
+      background-color: #eadbc8;
+      color: #3e2518;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    .grid-auth {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-aroma {
+      background: #ffffff;
+      border: 1px solid #e6d6c3;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(62, 37, 24, 0.08);
+    }
+    .card-aroma h2 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      color: #3e2518;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0.9rem;
+    }
+    .campo label {
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 0.35rem;
+    }
+    .campo input,
+    .fila-crud input {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbb7a0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fffdf9;
+    }
+    .campo input:focus,
+    .fila-crud input:focus {
+      outline: none;
+      border-color: #b5762c;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .btn {
+      padding: 0.65rem 1.1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primario {
+      background-color: #b5762c;
+      color: #fff;
+    }
+    .btn-secundario {
+      background-color: #6b4c3b;
+      color: #fff;
+    }
+    .btn-peligro {
+      background-color: #9e3226;
+      color: #fff;
+    }
+
+    .fila-crud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.9rem;
+    }
+    .fila-crud input {
+      flex: 1 1 180px;
+    }
+
+    #salidaApi {
+      background: #1b1512;
+      color: #7ee787;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1.25rem;
+      min-height: 72px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <header>
+  <header class="navbar-aroma">
+    <a class="brand" href="index.html">Café Aroma</a>
     <nav>
       <a href="index.html">Inicio</a>
       <a href="menu.html">Menú</a>
       <a href="pedidos.html">Pedidos</a>
-      <a href="login.html">Acceso</a>
+      <a href="login.html" class="activo">Acceso</a>
     </nav>
   </header>
-  <main style="max-width: 860px; margin: 2rem auto; padding: 1rem;">
-    <h1>Acceso Café Aroma</h1>
-    <p id="estadoSesion">Sesión: no autenticado</p>
-    <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-      <form id="formLogin">
-        <h2>Iniciar sesión</h2>
-        <label>Correo <input type="email" name="correo" required /></label><br /><br />
-        <label>Contraseña <input type="password" name="password" required /></label><br /><br />
-        <button type="submit">Entrar</button>
-        <button type="button" id="btnLogout">Cerrar sesión</button>
-      </form>
-      <form id="formRegistro">
-        <h2>Registrarse (rol usuario)</h2>
-        <label>Nombre <input type="text" name="nombre" required /></label><br /><br />
-        <label>Correo <input type="email" name="correo" required /></label><br /><br />
-        <label>Contraseña <input type="password" name="password" required /></label><br /><br />
-        <button type="submit">Crear cuenta</button>
-      </form>
-    </section>
-    <hr style="margin: 2rem 0;" />
-    <section>
-      <h2>Prueba CRUD y control de roles (/api/productos)</h2>
-      <button type="button" id="btnListar">GET Productos</button>
-      <form id="formCrear" style="margin-top: 1rem;">
-        <input type="text" name="nombre" placeholder="Nombre producto" required />
-        <input type="number" step="0.01" name="precio" placeholder="Precio" required />
-        <button type="submit">POST Crear</button>
-      </form>
-      <div style="margin-top: 1rem;">
-        <input type="number" id="prodId" placeholder="ID producto" />
-        <button type="button" id="btnEditar">PUT Editar</button>
-        <button type="button" id="btnEliminar">DELETE Borrar</button>
-      </div>
-      <pre id="salidaApi" style="background:#111;color:#0f0;padding:1rem;margin-top:1rem;overflow:auto;"></pre>
-    </section>
-  </main>
-  <script src="auth-ui.js"></script>
-</body>
-</html>
+
+  <main class="contenedor-auth">
+    <div class="encabezado-auth">
+      <h1>Acceso Café Aroma</h1>
+      <p id="estadoSesion" class="badge-sesion">Sesión: no autenticado (
